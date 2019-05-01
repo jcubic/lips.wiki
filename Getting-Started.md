@@ -135,11 +135,11 @@ in helpers.lips file there is also one more macro `make-object` that allow to cr
 
 ```scheme
 (let ((css (. ($ ".terminal") 'css)))
-        (css (make-object :color "red" :border "1px solid red")))
+  (css (make-object :color "red" :border "1px solid red")))
 ```
 this function use built in function dot and make-object macro. You can shorten this code using:
 
 ```scheme
 (--> ($ ".terminal")
-           (css (make-object :color "red" :border "1px solid blue")))
+     (css (make-object :color "red" :border "1px solid blue")))
 ```
