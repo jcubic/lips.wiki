@@ -38,3 +38,108 @@ If you use emacs you can put comment at the beginning
 ```
 
 so you will have Scheme syntax highlighting.
+
+## Scheme
+
+If you already know scheme here are the differences:
+
+* no big Standard library,
+* `print` instead of `display`,
+* no hygienic macros only pure lisp macros with define-macro syntax and `quasi quotation`,
+* no tail call eliminations,
+* no call/cc (continuations).
+
+## Defining functions
+
+to define a function use define macro:
+
+```scheme
+(define (square x)
+  (* x x))
+```
+
+This is equivalent of:
+
+```scheme
+(define square (lambda (x)
+                 (* x x)))
+```
+
+and you will get this code if you run:
+
+```scheme
+(macroexpand (define (square x)
+                     (* x x)))
+```
+
+Some of the internal macros written in JavaScript are expanding like `define`.
+
+## Macros
+
+To define macros use:
+
+(define-macro (when x . body)
+   `(if ,x
+        (begin
+           ,@body)))
+
+this will create macro when that is like if but you can put more then one expression and it don't have else case.
+
+To learn more about macros I suggest book [let over lambda](https://letoverlambda.com/).
+
+## JavaScript
+
+You can access JavaScript objects from LIPS, if object is global you can use it like normal variable:
+
+```scheme
+(. document 'getElementById)
+(. document "getElementById")
+```
+
+Those two calls will return function getElementById taken from document object. Dot is function that can be used to get the property of an object. You can't use it in every place since it's also special token in LIPS (to mark pair `(foo . bar)`, if you want to use in different place, for instance as variable you can use `get` function that is alias for dot function).
+
+When you get function property from object (method) the function is bound to that object so you can call it without any issues for example:
+
+```scheme
+(define log (. console 'log))
+(log "hello world")
+```
+
+## jQuery
+
+> NOTE: In [LIPS demo](https://jcubic.github.io/lips/#demo) by default there is loaded jQuery library.
+
+In [examples/helper.lips file](https://github.com/jcubic/lips/blob/master/examples/helpers.lips) there is helper macro `-->` that you can use to interact better with jQuery, you can use chaining:
+
+```scheme
+(--> ($ "body")
+     (on "click" (lambda (e) (print "click event")))
+     (find "ul")
+     (append "<li>Hello</li>")
+     (next)
+     (css "color" "red"))
+```
+
+It's equivalent of:
+
+```javascript
+$("body")
+  .on("click", function(e) { console.log("click event"); })
+  .find("ul")
+  .append("<li>Hello</li>")
+  .next()
+  .css("color", "red");
+```
+
+in helpers.lips file there is also one more macro `make-object` that allow to create object from key like syntax, so you can use it to create JavaScript objects (e.g. to be used with `css()` jQuery function or any other JavaScript function):
+
+```scheme
+(let ((css (. ($ ".terminal") 'css)))
+        (css (make-object :color "red" :border "1px solid red")))
+```
+this function use built in function dot and make-object macro. You can shorten this code using:
+
+```scheme
+(--> ($ ".terminal")
+           (css (make-object :color "red" :border "1px solid blue")))
+```
