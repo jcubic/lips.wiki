@@ -78,10 +78,12 @@ Some of the internal macros written in JavaScript are expanding like `define`.
 
 To define macros use:
 
+```scheme
 (define-macro (when x . body)
    `(if ,x
         (begin
            ,@body)))
+```
 
 this will create macro when that is like if but you can put more then one expression and it don't have else case.
 
