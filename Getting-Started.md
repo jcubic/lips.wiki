@@ -107,6 +107,37 @@ When you get function property from object (method) the function is bound to tha
 (log "hello world")
 ```
 
+You can also set Properties on object using `set-obj!` function:
+```scheme
+(set-obj! window "name" "This came from LIPS")
+```
+this will set property name on object so you can use:
+
+```javascript
+console.log(window.name);
+```
+
+in JavaScript
+
+If you want to generate array from LIPS list you can use function:
+
+```scheme
+((. (list->array '(1 2 3)) 'forEach) (lambda (x) (print x)))
+```
+
+This will convert list `(1 2 3)` into array get forEach function from that array and call LIPS function as JavaScript in forEach.
+
+```scheme
+(array->list ((. (list->array '(1 2 3)) 'map) (lambda (x) (+ 1 x))))
+```
+this will run [].map function call LIPS code to increase the number return array and convert that array into LIPS list `(2 3 4)`
+
+### LNumber
+
+lips.LNumber is special class/constructor that wrap all the numbers in LIPS so if you interact with JavaScript you need to convert those numbers to real numbers, some functions will do this automatically like setTimeout that call `valueOf` on non numbers. For other cases you need to call this yourself. You can use helper `value` function from [examples/helper.lips file](https://github.com/jcubic/lips/blob/master/examples/helpers.lips). that will convert numbers to real numbers.
+
+This is done in this way because LNumber wrap multiple behaviors it use bigint native numbers or BN.js library. So you can create really big results. Like factorial of 1000 see [test spec file](https://github.com/jcubic/lips/blob/master/spec/lips.spec.js).
+
 ## jQuery
 
 > NOTE: In [LIPS demo](https://jcubic.github.io/lips/#demo) by default there is loaded jQuery library.
@@ -133,6 +164,8 @@ $("body")
   .css("color", "red");
 ```
 
+> NOTE: you don't need to use chaining you can use --> to call one function.
+
 in helpers.lips file there is also one more macro `make-object` that allow to create object from key like syntax, so you can use it to create JavaScript objects (e.g. to be used with `css()` jQuery function or any other JavaScript function):
 
 ```scheme
@@ -145,3 +178,34 @@ this function use built in function dot and make-object macro. You can shorten t
 (--> ($ ".terminal")
      (css (make-object :color "red" :border "1px solid blue")))
 ```
+
+## Programming API
+
+You can call LIPS directly inside your JavaScript code (this is how demo was created):
+
+```javascript
+ar {exec} = require('@jcubic/lips'); // node
+// or
+var {exec} = lips; // browser
+
+exec(string).then(function(results) {
+     results.forEach(function(result) {
+        console.log(result.toString());
+     });
+});
+```
+
+With exec you can pass 2 more arguments second argument is environment. You can create new Environment using:
+
+```javascript
+var local = lisp.env.inherit('name');
+exec(string, local);
+```
+
+3rd option is optional dynamic scope environment, you can also use true to have dynamic the same as your original environment:
+```javascript
+exec(string, local, local); // dynamic scope with local env
+exec(string, local, true); // same
+exec(string, true); // dynamic scope with LIPS global env
+```
+
