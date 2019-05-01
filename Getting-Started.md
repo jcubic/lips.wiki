@@ -132,11 +132,35 @@ This will convert list `(1 2 3)` into array get forEach function from that array
 ```
 this will run [].map function call LIPS code to increase the number return array and convert that array into LIPS list `(2 3 4)`
 
+### new instance of Object
+
+```scheme
+(new Promise (lambda (resolve) (setTimeout (lambda () (resolve 10)) 1000)))
+```
+
+this will create new promise that will resolve after 1 second to number 10.
+
 ### LNumber
 
 lips.LNumber is special class/constructor that wrap all the numbers in LIPS so if you interact with JavaScript you need to convert those numbers to real numbers, some functions will do this automatically like setTimeout that call `valueOf` on non numbers. For other cases you need to call this yourself. You can use helper `value` function from [examples/helper.lips file](https://github.com/jcubic/lips/blob/master/examples/helpers.lips). that will convert numbers to real numbers.
 
 This is done in this way because LNumber wrap multiple behaviors it use bigint native numbers or BN.js library. So you can create really big results. Like factorial of 1000 see [test spec file](https://github.com/jcubic/lips/blob/master/spec/lips.spec.js).
+
+## Asynchronous code
+
+LIPS will process promises and wait untill they are resolved before it start evaluating rest of the expressions. So your async code is always like using `async/await`.
+
+Example:
+
+```scheme
+(define-macro (delay time . expr)
+  `(new Promise (lambda (resolve) (setTimeout (lambda () (resolve (begin ,@expr))) ,time))))
+
+(let ((x 10) (y 20))
+  (+ 10 (delay 1000 (+ x y))))
+```
+
+Expression will evaluate to 40 after delay. If any of the expression inside is a promise the whole expression will be a promise. You need to know about this and handle properly if you interact with JavaScript.
 
 ## jQuery
 
