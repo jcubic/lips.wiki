@@ -69,7 +69,7 @@ and you will get this code if you run:
 
 ```scheme
 (macroexpand (define (square x)
-                     (* x x)))
+               (* x x))) 
 ```
 
 Some of the internal macros written in JavaScript are expanding like `define`.
