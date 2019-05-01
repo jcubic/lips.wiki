@@ -233,3 +233,43 @@ exec(string, local, true); // same
 exec(string, true); // dynamic scope with LIPS global env
 ```
 
+### Defining LIPS functions
+
+```javascript
+lips.env.set('sum', function(...args) {
+   return args.reduce((acc, i) => acc + i);
+});
+```
+
+You can use this function in LIPS:
+
+```
+(sum 1 2 3 4 5)
+;; 15
+```
+
+### Defining LIPS Macros functions:
+
+```javascript
+const {env, Macro, Pair, evaluate, Symbol: _Symbol } = lips;
+
+// we use _Symbol so we don't overwrite native Symbol (it would break the code).
+
+env.set('delay', new Macro('delay', function(code, {dynamic_scope, error}) {
+    var args = {error, env: this};
+    // this is needed only if you want your function to work with dynamic scope
+    args.dynamic_scope = dynamic_scope === true ? this : dynamic_scope;
+    return new Promise(function(resolve) {
+        setTimeout(function() {
+            resolve(evaluate(new Pair(new _Symbol('begin'), code.cdr), args));
+        }, code.car);
+    });
+}));
+```
+
+and you can use this code the same as in one of the previous sections:
+
+```scheme
+(let ((x 10) (y 20))
+  (+ 10 (delay 1000 (+ x y))))
+```
