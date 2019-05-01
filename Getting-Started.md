@@ -12,7 +12,7 @@ or download from npm:
 npm install @jcubic/lips
 ```
 
-You can also use webpack to bundle your dependencies together with LIPS and include that one bundle.
+You can also use [webpack](/jcubic/lips/wiki/Webpack) to bundle your dependencies together with LIPS and include that one bundle.
 
 ## Running your first script
 
