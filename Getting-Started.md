@@ -107,6 +107,32 @@ When you get function property from object (method) the function is bound to tha
 (log "hello world")
 ```
 
+### Helper macros
+
+There are also two helper macros that make working with JS easier `..` and `-->` (macros defined in examples/helpers.lips):
+
+```scheme
+(.. document.querySelector)
+```
+
+this is useful for grabbing nested field:
+```scheme
+(.. $.terminal.active)
+```
+
+and:
+
+```scheme
+(--> document (querySelector "div"))
+```
+<!--
+you can also use 
+
+```scheme
+(--> $.terminal (active))
+```
+-->
+
 You can also set Properties on object using `set-obj!` function:
 ```scheme
 (set-obj! window "name" "This came from LIPS")
@@ -117,8 +143,6 @@ this will set property name on object so you can use:
 console.log(window.name);
 ```
 
-in JavaScript
-
 If you want to generate array from LIPS list you can use function:
 
 ```scheme
@@ -126,6 +150,8 @@ If you want to generate array from LIPS list you can use function:
 ```
 
 This will convert list `(1 2 3)` into array get forEach function from that array and call LIPS function as JavaScript in forEach.
+
+## Helper macros
 
 ```scheme
 (array->list ((. (list->array '(1 2 3)) 'map) (lambda (x) (+ 1 x))))
