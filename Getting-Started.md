@@ -162,6 +162,14 @@ Example:
 
 Expression will evaluate to 40 after delay. If any of the expression inside is a promise the whole expression will be a promise. You need to know about this and handle properly if you interact with JavaScript.
 
+Consider this code:
+
+```scheme
+(--> (fetch "__browserfs__/foo/app.lips") (text))
+```
+
+fetch is function (defined in JavaScript) that return a promise and it can be called with text function (--> helper macro is defined in [examples/helpers.lips](https://github.com/jcubic/lips/blob/master/examples/helpers.lips) file).
+
 ## jQuery
 
 > NOTE: In [LIPS demo](https://jcubic.github.io/lips/#demo) by default there is loaded jQuery library.
