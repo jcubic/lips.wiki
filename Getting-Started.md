@@ -125,13 +125,11 @@ and:
 ```scheme
 (--> document (querySelector "div"))
 ```
-<!--
 you can also use 
 
 ```scheme
 (--> $.terminal (active))
 ```
--->
 
 You can also set Properties on object using `set-obj!` function:
 ```scheme
