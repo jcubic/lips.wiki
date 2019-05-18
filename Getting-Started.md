@@ -149,12 +149,11 @@ If you want to generate array from LIPS list you can use function:
 
 This will convert list `(1 2 3)` into array get forEach function from that array and call LIPS function as JavaScript in forEach.
 
-## Helper macros
-
 ```scheme
-(array->list ((. (list->array '(1 2 3)) 'map) (lambda (x) (+ 1 x))))
+(let ((array (list->array '(1 2 3))))
+  (--> array (map (lambda (x) (+ 1 x)))))
 ```
-this will run [].map function call LIPS code to increase the number return array and convert that array into LIPS list `(2 3 4)`
+this will run [].map function, call LIPS code to increase the number and return mapped array.
 
 ### new instance of Object
 
