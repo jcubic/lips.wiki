@@ -177,7 +177,10 @@ Example:
 
 ```scheme
 (define-macro (delay time . expr)
-  `(new Promise (lambda (resolve) (setTimeout (lambda () (resolve (begin ,@expr))) ,time))))
+  `(new Promise (lambda (resolve)
+                  (setTimeout (lambda ()
+                                (resolve (begin ,@expr)))
+                              ,time))))
 
 (let ((x 10) (y 20))
   (+ 10 (delay 1000 (+ x y))))
