@@ -61,3 +61,69 @@ with `expose-loader` you make sure that the name is accessible from LIPS as glob
 ```
 
 and inside your LIPS file you can use those libraries.
+
+css-loader style-loader will ensure that you can bundle CSS files (alow to requrie them in your JS file).
+
+## Images in CSS
+
+if CSS files have references to `url()` then you need to do something with those files, otherwise you will get error either from webpack or from app when you run it. If your css have `url()` use this rule:
+```javascript
+module.exports = {
+    ...
+    module: {
+        rules: [
+            {
+                test: () => true,
+                sideEffects: true
+            },
+            {
+                test: /\.css$/,
+                use: ['style-loader', 'css-loader']
+            },
+            {
+                test: /\.(png|jpe?g|gif)$/,
+                use: [{
+                    loader: 'file-loader',
+                    options: {}
+                }]
+            }
+         ]
+    }
+}
+```
+
+See <a href="https://github.com/webpack-contrib/file-loader">file-loader repo</a> for details.
+
+## Code Splitting
+
+If your bundle is too big (more then 800KB - webpack will warn you about bundles larger then 250KB) you can code split the bundles. Easiest is just do this by hand. Just create two files `src/a.js` and `src/b.js` (or more, you can also name them differently) and some require put in one and some in the other. Then use this webpack config file:
+```javascript
+const path = require('path');
+const webpack = require('webpack');
+
+module.exports = {
+    mode: "production",
+    entry: {
+        'a': "./src/a.js",
+        'b': "./src/b.js"
+    },
+    output: {
+        filename: 'bundle-[name].js',
+        path: path.resolve(__dirname)
+    },
+    module: {
+        rules: [
+            {
+                test: () => true,
+                sideEffects: true
+            },
+            {
+                test: /\.css$/,
+                use: ['style-loader', 'css-loader']
+            }
+        ]
+    }
+};
+```
+
+This file will generate 2 bundles: `bundle-a.js` and `bundle-b.js`.
