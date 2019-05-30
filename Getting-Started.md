@@ -242,7 +242,7 @@ this function use built in function dot and make-object macro. You can shorten t
 You can call LIPS directly inside your JavaScript code (this is how demo was created):
 
 ```javascript
-ar {exec} = require('@jcubic/lips'); // node
+var {exec} = require('@jcubic/lips'); // node
 // or
 var {exec} = lips; // browser
 
