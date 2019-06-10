@@ -290,14 +290,14 @@ You can use this function in LIPS:
 const {env, Macro, Pair, evaluate, Symbol: _Symbol } = lips;
 
 // we use _Symbol so we don't overwrite native Symbol (it would break the code).
-
 env.set('delay', new Macro('delay', function(code, {dynamic_scope, error}) {
     var args = {error, env: this};
+   
     // this is needed only if you want your function to work with dynamic scope
     args.dynamic_scope = dynamic_scope === true ? this : dynamic_scope;
     return new Promise(function(resolve) {
         setTimeout(function() {
-            resolve(evaluate(new Pair(new _Symbol('begin'), code.cdr), args));
+            resolve(new Pair(new _Symbol('begin'), code.cdr));
         }, code.car);
     });
 }));
