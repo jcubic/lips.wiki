@@ -48,6 +48,8 @@ If you already know scheme here are the differences:
 * no hygienic macros only pure lisp macros with define-macro syntax and `quasi quotation`,
 * no tail call eliminations,
 * no call/cc (continuations).
+* symbols in LIPS are always case sensitive
+* as for now everything is LIPS is created on runtime, including macros and quoted list (it always return new value)
 
 ## Defining functions
 
