@@ -261,7 +261,13 @@ With exec you can pass 2 more arguments second argument is environment. You can 
 
 ```javascript
 var local = lisp.env.inherit('name');
-exec(string, local);
+// or 
+var local = lisp.env.inherit('name', {
+   square: function(x) {
+       return x * x;
+   }
+});
+exec('(square 10)', local);
 ```
 
 3rd option is optional dynamic scope environment, you can also use true to have dynamic the same as your original environment:
@@ -270,6 +276,8 @@ exec(string, local, local); // dynamic scope with local env
 exec(string, local, true); // same
 exec(string, true); // dynamic scope with LIPS global env
 ```
+
+> NOTE: exec will always return a promise that resolve to array or results, if single expression is passed as first argument, then it will be array with single element.
 
 ### Defining LIPS functions
 
