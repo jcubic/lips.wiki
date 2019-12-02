@@ -239,6 +239,8 @@ this function use built in function dot and make-object macro. You can shorten t
      (css (make-object :color "red" :border "1px solid blue")))
 ```
 
+> NOTE: to actually change terminal default color you should use `:--color` since this is css variable used by terminal.
+
 ## Programming API
 
 You can call LIPS directly inside your JavaScript code (this is how demo was created):
