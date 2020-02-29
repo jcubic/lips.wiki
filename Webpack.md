@@ -32,7 +32,7 @@ module.exports = {
 };
 ```
 
-Then you install your packages using npm and you can import them from your index.js include css files:
+Then you install your packages using npm and you can import them from your index.js (including css files):
 
 ```javascript
 require('expose-loader?CodeMirror!codemirror/lib/codemirror');
@@ -96,7 +96,7 @@ See <a href="https://github.com/webpack-contrib/file-loader">file-loader repo</a
 
 ## Code Splitting
 
-If your bundle is too big (more then 800KB - webpack will warn you about bundles larger then 250KB) you can code split the bundles. Easiest is just do this by hand. Just create two files `src/a.js` and `src/b.js` (or more, you can also name them differently) and some require put in one and some in the other. Then use this webpack config file:
+If your bundle is too big (more then 800KB - webpack will warn you about bundles larger then 250KB) you can code split the bundles. Easiest is to just do this by hand. Just create two files `src/a.js` and `src/b.js` (or more, you can also name them differently) and some require put in one and some in the other. Then use this webpack config file:
 ```javascript
 const path = require('path');
 const webpack = require('webpack');
