@@ -241,6 +241,15 @@ this function use built in function dot and make-object macro. You can shorten t
 
 > NOTE: to actually change terminal default color you should use `:--color` since this is css variable used by terminal.
 
+e.g:
+
+```scheme
+(--> ($ ".terminal")
+     (css (make-object :--color "black" :--background "white")))
+```
+
+to reverse the colors.
+
 ## Programming API
 
 You can call LIPS directly inside your JavaScript code (this is how demo was created):
