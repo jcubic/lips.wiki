@@ -89,7 +89,7 @@ To define macros use:
 
 this will create macro when that is like if but you can put more then one expression and it don't have else case.
 
-To learn more about macros I suggest book [let over lambda](https://letoverlambda.com/).
+To learn more about macros I suggest book [let over lambda](https://letoverlambda.com/) by Doug Hoyte or [OnLisp](http://www.paulgraham.com/onlisp.html) by Paul Graham (both free to read online).
 
 ## JavaScript
 
@@ -162,8 +162,8 @@ this will run [].map function, call LIPS code to increase the number and return 
              (print (--> node.innerHTML (toLowerCase))))
           (array->list ((.. Array.from) (--> document (querySelectorAll "h2")))))
 ```
-this code (if run from demo page) will get all h2 tags using Vanila JavaScript convert NodeList
-to Array and Array to list and print each innerHTML in lower case (they are uppercase on the page).
+this code will get all h2 tags using Vanila JavaScript convert NodeList to Array and Array to list
+and print each innerHTML in lower case (they are uppercase on demo page).
 
 ### new instance of Object
 
