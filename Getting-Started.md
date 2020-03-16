@@ -47,9 +47,10 @@ If you already know scheme here are the differences:
 * `print` instead of `display`,
 * no hygienic macros only pure lisp macros with define-macro syntax and `quasi quotation`,
 * no tail call eliminations,
-* no call/cc (continuations).
-* symbols in LIPS are always case sensitive
-* as for now everything is LIPS is created on runtime, including macros and quoted list (it always return new value)
+* no call/cc (continuations),
+* symbols in LIPS are always case sensitive,
+* as for now everything is LIPS is created on runtime, including macros and quoted list (it always return new value),
+* macros are first class objects (they can be passed around but they are not functions, so can't be use in map or for-each).
 
 ## Defining functions
 
@@ -90,6 +91,13 @@ To define macros use:
 this will create macro when that is like if but you can put more then one expression and it don't have else case.
 
 To learn more about macros I suggest book [let over lambda](https://letoverlambda.com/) by Doug Hoyte or [OnLisp](http://www.paulgraham.com/onlisp.html) by Paul Graham (both free to read online).
+
+Macros are also first class values like functions and numbers so you can do this:
+
+```scheme
+((let ((def lambda))
+    (def (x) (print x))) 10)
+```
 
 ## JavaScript
 
