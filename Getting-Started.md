@@ -206,6 +206,14 @@ Example:
 
 Expression will evaluate to 40 after delay. If any of the expression inside is a promise the whole expression will be a promise. You need to know about this and handle properly if you interact with JavaScript.
 
+You can ignore the any promises inside expression by using `ignore` macro:
+
+```scheme
+(begin (ignore (delay 2000 (print "hello"))) 10)
+```
+
+this will return 10 instantly and then after 2 seconds display "hello". So the value inside ignore should so some side effects because its value will be ignored.
+
 Consider this code:
 
 ```scheme
@@ -214,11 +222,22 @@ Consider this code:
 
 fetch is function (defined in JavaScript) that return a promise and it can be called with text function (--> helper macro is defined in [examples/helpers.lips](https://github.com/jcubic/lips/blob/master/examples/helpers.lips) file).
 
+More complex example, this will return title of the page:
+
+```scheme
+(. (--> (fetch "https://terminal.jcubic.pl") (text) (match /<title>([^>]+)<\/title>/)) 1)
+```
+from version 0.20.0 you can simplify this by use this:
+
+```scheme
+(--> (fetch "https://terminal.jcubic.pl") (text) (match /<title>([^>]+)<\/title>/) 1)
+```
+
 ## jQuery
 
-> NOTE: In [LIPS demo](https://jcubic.github.io/lips/#demo) by default there is loaded jQuery library.
+> NOTE: In [LIPS demo](https://jcubic.github.io/lips/#demo) by default there is loaded jQuery library, you don't need to use it.
 
-In [examples/helper.lips file](https://github.com/jcubic/lips/blob/master/examples/helpers.lips) there is helper macro `-->` that you can use to interact better with jQuery, you can use chaining:
+In [examples/helpers.lips file](https://github.com/jcubic/lips/blob/master/examples/helpers.lips) there is helper macro `-->` that you can use to interact better with jQuery, you can use chaining:
 
 ```scheme
 (--> ($ "body")
@@ -264,7 +283,7 @@ e.g:
      (css (make-object :--color "black" :--background "white")))
 ```
 
-to reverse the colors.
+to reverse the colors (css variables, in css method, are supported by jQuery <=3.4.0).
 
 ## Programming API
 
