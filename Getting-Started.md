@@ -157,6 +157,14 @@ This will convert list `(1 2 3)` into array get forEach function from that array
 ```
 this will run [].map function, call LIPS code to increase the number and return mapped array.
 
+```scheme
+(for-each (lambda (node)
+             (print (--> node.innerHTML (toLowerCase))))
+          (array->list ((.. Array.from) (--> document (querySelectorAll "h2")))))
+```
+this code (if run from demo page) will get all h2 tags using Vanila JavaScript convert NodeList
+to Array and Array to list and print each innerHTML in lower case (they are uppercase on the page).
+
 ### new instance of Object
 
 ```scheme
