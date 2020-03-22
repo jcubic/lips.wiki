@@ -44,7 +44,6 @@ so you will have Scheme syntax highlighting.
 If you already know scheme here are the differences:
 
 * no big Standard library,
-* `print` instead of `display`,
 * no hygienic macros only pure lisp macros with define-macro syntax and `quasi quotation`,
 * no tail call eliminations,
 * no call/cc (continuations),
@@ -96,7 +95,7 @@ Macros are also first class values like functions and numbers so you can do this
 
 ```scheme
 ((let ((def lambda))
-    (def (x) (print x))) 10)
+    (def (x) (display x))) 10)
 ```
 
 ## JavaScript
@@ -154,7 +153,7 @@ console.log(window.name);
 If you want to generate array from LIPS list you can use function:
 
 ```scheme
-((. (list->array '(1 2 3)) 'forEach) (lambda (x) (print x)))
+((. (list->array '(1 2 3)) 'forEach) (lambda (x) (display x)))
 ```
 
 This will convert list `(1 2 3)` into array get forEach function from that array and call LIPS function as JavaScript in forEach.
@@ -167,7 +166,7 @@ this will run [].map function, call LIPS code to increase the number and return 
 
 ```scheme
 (for-each (lambda (node)
-             (print (--> node.innerHTML (toLowerCase))))
+             (display (--> node.innerHTML (toLowerCase))))
           (array->list ((.. Array.from) (--> document (querySelectorAll "h2")))))
 ```
 this code will get all h2 tags using Vanila JavaScript convert NodeList to Array and Array to list
@@ -209,7 +208,7 @@ Expression will evaluate to 40 after delay. If any of the expression inside is a
 You can ignore the any promises inside expression by using `ignore` macro:
 
 ```scheme
-(begin (ignore (delay 2000 (print "hello"))) 10)
+(begin (ignore (delay 2000 (display "hello"))) 10)
 ```
 
 this will return 10 instantly and then after 2 seconds display "hello". So the value inside ignore should so some side effects because its value will be ignored.
@@ -241,7 +240,7 @@ In [examples/helpers.lips file](https://github.com/jcubic/lips/blob/master/examp
 
 ```scheme
 (--> ($ "body")
-     (on "click" (lambda (e) (print "click event")))
+     (on "click" (lambda (e) (display "click event")))
      (find "ul")
      (append "<li>Hello</li>")
      (next)
