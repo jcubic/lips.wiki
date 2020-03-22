@@ -340,7 +340,7 @@ You can use this function in LIPS:
 ### Defining LIPS Macros functions:
 
 ```javascript
-const {env, Macro, Pair, evaluate, Symbol: _Symbol } = lips;
+const {env, Macro, Pair, evaluate, LSymbol } = lips;
 
 // we use _Symbol so we don't overwrite native Symbol (it would break the code).
 env.set('delay', new Macro('delay', function(code, {dynamic_scope, error}) {
@@ -350,7 +350,7 @@ env.set('delay', new Macro('delay', function(code, {dynamic_scope, error}) {
     args.dynamic_scope = dynamic_scope === true ? this : dynamic_scope;
     return new Promise(function(resolve) {
         setTimeout(function() {
-            resolve(new Pair(new _Symbol('begin'), code.cdr));
+            resolve(new Pair(new LSymbol('begin'), code.cdr));
         }, code.car);
     });
 }));
