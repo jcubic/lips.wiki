@@ -120,6 +120,7 @@ Scheme and LIPS define 4 number data types:
 
 ```scheme
 (list 100 1/100 10+10i 0.1)
+;; ==> (100 1/100 10+10i 0.1)
 ```
 This is basic syntax real numbers can use scientific notation same as big ints:
 
@@ -129,3 +130,23 @@ This is basic syntax real numbers can use scientific notation same as big ints:
 ```
 
 You can define fractions by calling `/` function.
+
+```scheme
+(/ 1 2)
+;; ==> 1/2
+```
+
+to get real number you need to call:
+
+```scheme
+(exact->inexact (/ 1 2))
+```
+
+Complex numbers can have mixed real and imaginary part (at least in LISP):
+
+```scheme
+(list 10+0.5i 1/2+0.5i 0.5+1/2i)
+;; ==> (10+0.5i 1/2+0.5i 0.5+1/2i)
+```
+
+The will be coerced when doing operation on them.
