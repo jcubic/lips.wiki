@@ -174,7 +174,7 @@ With if you can have only one expression when value is true or false. If you wan
 
 In latest specification there is `do` macro that can create loops:
 
-```
+```scheme
 (do ((i 1 (+ i 1))
      (result '() (cons i result)))
     ((> i 10) result)
@@ -245,7 +245,7 @@ One of the macros you can use in some Scheme implementations (including LISP) ar
 
 Macros allow to create new constructs, here new `when` special kind of operator that would be impossible to create using functions.
 
-Symbol `` ` `` is special kind of quote/escape similar to `'`, but inside you can unescape using `,` or `,@`. 
+Symbol `` ` `` is special kind of quote/escape similar to `'`, but inside you can unescape using `,` or `,@`. First just inject the value into the quoted list, second will remove surrounding parenthesis.
 
 ## Hygienic macros
 
