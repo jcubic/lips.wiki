@@ -109,14 +109,14 @@ This will define variable `x` and print it.
 (define square (lambda (x) (* x x))) ; variable and anonymous function
 ```
 
-### Numbers
+## Numbers
 
 Scheme and LIPS define 4 number data types:
 
 * Integers (in LIPS they are big ints).
 * Rational (fractions).
 * Real (created using JavaScript basic numbers that are floats).
-* Complex number (extension of real numbers with imaginary part that `sqrt(-1)`)
+* Complex number (extension of real numbers with imaginary part that `(sqrt -1)`)
 
 ```scheme
 (list 100 1/100 10+10i 0.1)
