@@ -81,7 +81,7 @@ First is quoting second is a list function. What's different can be seen in this
 
 Quote create literal list while list will evaluate it's arguments
 
-### Variables definition
+## Variables definition
 
 You can create global and local variables:
 
@@ -101,7 +101,7 @@ To create global variable you use define:
 
 This will define variable `x` and print it.
 
-### function definition
+## function definition
 
 ```scheme
 (define (square x) (* x x))
@@ -150,3 +150,97 @@ Complex numbers can have mixed real and imaginary part (at least in LISP):
 ```
 
 The will be coerced when doing operation on them.
+
+## Conditionals
+
+```scheme
+(let ((x 10))
+  (if (< x 100)
+      (display "true")
+      (display "false")))
+```
+
+With if you can have only one expression when value is true or false. If you want more expressions you can use begin:
+
+```scheme
+(let ((x 10))
+  (if (< x 100)
+      (begin
+         (display "true")
+         (newline))))
+```
+
+## Loops
+
+In latest specification there is `do` macro that can create loops:
+
+```
+(do ((i 1 (+ i 1))
+     (result '() (cons i result)))
+    ((> i 10) result)
+  (display i)
+  (newline))
+```
+
+Macro do create new variables like let but 3rd element if the variable list is increment expression. So first variable is `i` that is incremented using `(+ i 1)` second is list construction using `cons`.
+Second value in do macro is test and result of do expression. So what this will do is to print all numbers from 1 to 10 and return list in reverse order. To get list in order you can use `(reverse result)`.
+
+In old spec of Scheme the only way to create loops was to do recursion (one feature of Scheme is that according to spec it need to optimize so called tail calls that allow to create infinite loops that don't consume the stack and overflow, LIPS don't have TCO - tail call optimization).
+
+Below are few examples of creating loops using recursive process:
+
+```scheme
+(letrec ((loop (lambda (x)
+                   (if (> x 1)
+                       (* x (loop (- x 1)))
+                       1))))
+    (loop 10))
+
+;; ==> 3628800
+(let loop ((x 10))
+  (if (> x 1)
+      (* x (loop (- x 1)))
+      1))
+;; ==> 3628800
+
+(define (! x)
+  (if (> x 1)
+      (* x (! (- x 1)))
+      1))
+(! 10)
+;; ==> 3628800
+```
+
+To make Scheme optimize the recursive expressions you need to use recursive call as last value.
+
+```scheme
+(define (! x)
+  (let loop ((x x) (result 1))
+    (if (> x 1)
+        (loop (- x 1) (* x result))
+        result)))
+
+(! 100)
+;; ==> 93326215443944152681699238856266700490715968264381621468592963895217599993229915608941463976156518286253697920827223758251185210916864000000000000000000000000
+```
+
+It work in this way, when using normal recursion if call inner function (same function) and you want until the function finishes but that function call another function, so you keep waiting until last function is executed and function calls are using stack to save the state. By using variable as our state (result variable) we don't longer need the stack and wait and last function call don't need to return it can get back directly at the starting point. This is done by the Scheme system automatically.
+
+With this function if Scheme implement TCO you can even execute `(! 10000)` (it don't work in LIPS yet).
+
+## Lisp macros
+
+One of the macros you can use in some Scheme implementations (including LISP) are lisp macros:
+```scheme
+(define-macro (when test . body)
+   `(if ,test
+        (begin
+           ,@body)))
+
+(let ((x 10))
+  (when (< x 100)
+     (display "x")
+     (newline)))
+```
+
+Macros allow to create new constructs, here new `when` special kind of operator that would be impossible to create using functions.
