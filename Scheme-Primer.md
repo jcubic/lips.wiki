@@ -2,7 +2,7 @@
 
 Base of any lisp language are lists, this is basic math expression:
 
-```
+```scheme
 (+ 1 2 (* 3 5 (/ 1 2)))
 ```
 
@@ -12,8 +12,10 @@ Lists are created from cons pairs:
 (cons 1 2)
 ;; => (1 . 2)
 ```
+This will create pair. With pairs you can create any binary tree.
 
-This will create pair that can form any binary tree.
+Everything after ; is a comment. LIPS that implement R7RS specification also support `#;` syntax that is inline comment, the commented out code is single expression after the `#;` sequence of characters.
+
 To access the elements of the pair you use:
 
 ```scheme
@@ -23,6 +25,7 @@ To access the elements of the pair you use:
 ;; ==> 2
 ```
 
+```scheme
 You you create list of cons cells like this:
 ```scheme
 (cons 1 (cons 2 (cons 3 (cons 4 '()))))
@@ -43,7 +46,7 @@ The same can be created using:
 
 First is quoting second is a list function. What's different can be seen in this example:
 
-```
+```scheme
 '(1 (+ 2 3) 4)
 ;; ==> (1 (+ 2 3) 4)
 (list 1 (+ 2 3) 4)
@@ -56,6 +59,6 @@ Quote create literal list while list will evaluate it's arguments
 
 ```scheme
 (define (square x) (* x x))
-;; this is comment
+;; same as
 (define square (lambda (x) (* x x))) ; variable and anonymous function
 ```
