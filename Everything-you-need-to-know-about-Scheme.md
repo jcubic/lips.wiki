@@ -286,6 +286,10 @@ In Scheme they solved this problem by using hygienic macros base hygienic macros
 
 Ellipsis is special symbol that is used with symbol in before it. `body ...` should be considered single symbol that will match empty list of any number of items. In those example it will match list with two elements `((display "sure") (newline))`. that will be inserted into body, similar to `,@` in lisp macros.
 
+## Streams
+
+**TODO**
+
 ## Continuations
 
 Not yet implemented in LIPS.
