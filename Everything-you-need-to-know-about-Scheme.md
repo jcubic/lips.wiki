@@ -293,3 +293,8 @@ Ellipsis is special symbol that is used with symbol in before it. `body ...` sho
 ## Continuations
 
 Not yet implemented in LIPS.
+
+
+## Scheme Language Specification
+
+Scheme language is defined in RnRS specifications, latest is [R7RS](https://small.r7rs.org/attachment/r7rs.pdf). There are also Scheme extensions ([SRFI - Scheme Request For Implemtation](https://en.wikipedia.org/wiki/Scheme_Requests_for_Implementation)), that can be used with Scheme. Some Scheme implementation added those as libraries that you can use in the code.
