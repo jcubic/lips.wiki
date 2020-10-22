@@ -249,7 +249,7 @@ Symbol `` ` `` is special kind of quote/escape similar to `'`, but inside you ca
 
 ## Hygienic macros
 
-There is one problem lisp macros is that inside macro there are `if` and `begin` names that are used directly and it will break when user will define variables named like that, which make happen more often then you think.
+One problem with like `with` created as lisp macro, is that inside macro there are `if` and `begin` names, that are used directly and it will break when user will define variables named like that, which make happen more often then you think in scheme.
 
 ```scheme
 (define-macro (unless test . body)
@@ -263,7 +263,7 @@ There is one problem lisp macros is that inside macro there are `if` and `begin`
      (newline)))
 ```
 
-In Scheme they solved this problem by using hygienic macros base hygienic macros are those created by syntax-rules that use pattern language:
+In Scheme they solved this problem by using hygienic macros. Base hygienic macros are those created by syntax-rules that use pattern language:
 
 ```scheme
 (define-syntax unless
@@ -284,7 +284,7 @@ In Scheme they solved this problem by using hygienic macros base hygienic macros
      (newline)))
 ```
 
-Ellipsis is special symbol that is used with symbol in before it. `body ...` should be considered single symbol that will match empty list of any number of items. In those example it will match list with two elements `((display "sure") (newline))`. that will be inserted into body, similar to `,@` in lisp macros.
+Ellipsis is special symbol that is used with symbol in before it. `body ...` should be considered single symbol that will match empty list of any number of items. In above example, it will match list with two elements `((display "sure") (newline))`. that will be inserted into body, similar to `,@` in lisp macros.
 
 ## Streams
 
