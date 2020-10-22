@@ -13,7 +13,7 @@ So in other languages it would need to be:
 ```
 +(1, 2, *(3, 5, /(1, 2)))
 ```
-that looks kind of weird, in Scheme and LISP `+` `*` and `/` are functions.
+that looks kind of weird, in Scheme and LIPS `+` `*` and `/` are functions.
 
 if you call jus the function or try to print it you will see it:
 
@@ -142,7 +142,7 @@ to get real number you need to call:
 (exact->inexact (/ 1 2))
 ```
 
-Complex numbers can have mixed real and imaginary part (at least in LISP):
+Complex numbers can have mixed real and imaginary part (at least in LIPS):
 
 ```scheme
 (list 10+0.5i 1/2+0.5i 0.5+1/2i)
@@ -230,7 +230,7 @@ With this function if Scheme implement TCO you can even execute `(! 10000)` (it 
 
 ## Lisp macros
 
-One of the macros you can use in some Scheme implementations (including LISP) are lisp macros:
+One of the macros you can use in some Scheme implementations (including LIPS) are lisp macros:
 ```scheme
 (define-macro (when test . body)
    `(if ,test
