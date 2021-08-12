@@ -1,3 +1,5 @@
+**NOTE**: this Guide is for an outdated version that you can access as a stable NPM package. You really should use 1.0.0 Beta version instead. Right now the only documentation for Beta  [[is this wiki page|v1.0.0]].
+
 ## Installation
 
 You can use LIPS from unpkg
