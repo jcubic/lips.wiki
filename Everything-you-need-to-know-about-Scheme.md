@@ -288,7 +288,7 @@ Ellipsis is special symbol that is used with symbol in before it. `body ...` sho
 
 ## Streams
 
-**TODO**
+See [streams.scm](https://github.com/jcubic/lips/blob/master/examples/streams.scm)
 
 ## Continuations
 
