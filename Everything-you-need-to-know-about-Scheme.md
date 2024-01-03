@@ -51,7 +51,7 @@ To access the elements of the pair you use:
 ;; ==> 2
 ```
 
-```scheme
+
 You you create list of cons cells like this:
 ```scheme
 (cons 1 (cons 2 (cons 3 (cons 4 '()))))
