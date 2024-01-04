@@ -1,7 +1,4 @@
-# Everything you need to know about Scheme
-
 [![Lisp Cycles xkcd comic](https://imgs.xkcd.com/comics/lisp_cycles.png)](https://xkcd.com/297/)
-
 
 ## Lists
 
